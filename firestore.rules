@@ -1,0 +1,87 @@
+rules_version = '2';
+// Linx Golf live group rounds. Anything not allowed here is refused.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+
+    match /rounds/{code} {
+      function playerPath() {
+        return /databases/$(database)/documents/rounds/$(code)/players/$(request.auth.uid);
+      }
+
+      // Opening one round needs its code. Listing rounds is never allowed.
+      allow get: if signedIn();
+
+      // The creator joins as player 1 in the same step.
+      allow create: if signedIn()
+        && code.matches('^[A-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['host','course','holes','start','game','starter','open','n','created'])
+        && request.resource.data.host == request.auth.uid
+        && request.resource.data.course is string
+        && request.resource.data.course.matches('^[a-z0-9_]{1,30}$')
+        && request.resource.data.holes in [9, 18]
+        && request.resource.data.start in [1, 10]
+        && request.resource.data.game in [0, 1]
+        && request.resource.data.starter is bool
+        && request.resource.data.open == true
+        && request.resource.data.n == 1
+        && request.resource.data.created == request.time
+        && existsAfter(playerPath());
+
+      // Joining takes the next player number. Only the creator can close the round to new players.
+      allow update: if signedIn() && (
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
+          && resource.data.open == true
+          && request.resource.data.n == resource.data.n + 1
+          && request.resource.data.n <= 12
+          && !exists(playerPath())
+          && existsAfter(playerPath()))
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open'])
+          && resource.data.host == request.auth.uid
+          && request.resource.data.open is bool));
+
+      match /players/{uid} {
+        function roundPath() { return /databases/$(database)/documents/rounds/$(code); }
+
+        // One entry per hole, 1 to 18, separated by commas. Blank means not played yet.
+        function strokesOk(s) {
+          return s is string && s.matches('^(([1-9]|[12][0-9]|30)?,){17}([1-9]|[12][0-9]|30)?$');
+        }
+        function cardsOk(c) {
+          return c is string && c.matches('^([A-Za-z0-9]{0,8},){17}[A-Za-z0-9]{0,8}$');
+        }
+        function playerOk(p) {
+          return p.keys().hasAll(['name','tees','num','t0','cards','s','mull','at'])
+            && p.keys().hasOnly(['name','tees','num','t0','cards','s','mull','at'])
+            && p.name is string && p.name.size() >= 1 && p.name.size() <= 20
+            && p.tees is string && p.tees.size() <= 20
+            && p.num is int
+            && (p.t0 == null || (p.t0 is int && p.t0 > 0))
+            && p.mull is int && p.mull >= 0 && p.mull <= 18
+            && p.at == request.time
+            && strokesOk(p.s) && cardsOk(p.cards);
+        }
+
+        // Anyone in the app who has the round's code can see its leaderboard.
+        allow read: if signedIn();
+
+        allow create: if signedIn() && uid == request.auth.uid
+          && playerOk(request.resource.data)
+          && request.resource.data.num == getAfter(roundPath()).data.n
+          && (!exists(roundPath())
+              || get(roundPath()).data.n == request.resource.data.num - 1);
+
+        // Players change only their own scores. Player number and start time never change once set.
+        allow update: if signedIn() && uid == request.auth.uid
+          && playerOk(request.resource.data)
+          && request.resource.data.num == resource.data.num
+          && (resource.data.t0 == null || request.resource.data.t0 == resource.data.t0);
+
+        // Leave a round yourself, or be removed by the creator.
+        allow delete: if signedIn()
+          && (uid == request.auth.uid || get(roundPath()).data.host == request.auth.uid);
+      }
+    }
+  }
+}
