@@ -217,6 +217,17 @@ tr.lead td{background:rgba(168,130,92,.18)}
 .resume[hidden]{display:none}
 .ver{margin:0;padding:6px 0 calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:11px;letter-spacing:.3px;color:rgba(244,239,230,.55)}
 .custom-only[hidden]{display:none}
+.gcode{margin:6px 0 2px;text-align:center;font-size:46px;font-weight:800;letter-spacing:8px;padding-left:8px;line-height:1.1}
+.gin{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+#gCode{text-transform:uppercase;font-size:26px;font-weight:700;letter-spacing:6px;text-align:center}
+.glist{list-style:none;margin:6px 0 0;padding:0}
+.glist li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.glist div{flex:1}.glist b{display:block;overflow-wrap:anywhere}.glist small{color:var(--soft)}
+.gerr{color:var(--flag);font-size:15px;font-weight:600;margin:12px 0 0}.gerr:empty{display:none}
+#board td small{display:block;color:var(--soft);font-weight:400;font-size:12.5px;line-height:1.35}
+#board td b{overflow-wrap:anywhere}
+.go:disabled{opacity:.5;cursor:default}
+#gJoinMore[hidden],#gStart[hidden],#gHostRow[hidden],#gInvite[hidden]{display:none}
 .danger{background:var(--card);color:var(--flag);border:1px solid var(--line);width:100%}
 </style>
 <div id="home" role="region" aria-label="Home"><div class="in">
@@ -239,10 +250,11 @@ tr.lead td{background:rgba(168,130,92,.18)}
 </svg>
   <p class="tagline">Scratch a card. Play the hole. Beat your friends.</p>
   <button class="hbtn hb1" id="hNew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M7 3l11 4.5L7 12Z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>New Round</button>
+  <button class="hbtn hb1" id="hGroup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3.6" fill="currentColor"/><path d="M1.5 20c0-4 3-6.4 7-6.4s7 2.4 7 6.4Z" fill="currentColor"/><circle cx="17" cy="9" r="2.8" fill="currentColor"/><path d="M17.4 13.4c3 .1 5.1 2.2 5.1 5.6h-5c0-2.200-.8-4.200-2.200-5.400.6-.2 1.300-.3 2.100-.2Z" fill="currentColor"/></svg>Group Round</button>
   <button class="hbtn hb2" id="hCustom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Custom Round</button>
   <button class="hbtn hb3" id="hSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M14.82 8.05 L16.88 8.09 L16.88 10.91 L14.82 10.95 L14.14 12.59 L15.56 14.07 L13.57 16.06 L12.09 14.64 L10.45 15.32 L10.41 17.38 L7.59 17.38 L7.55 15.32 L5.91 14.64 L4.43 16.06 L2.44 14.07 L3.86 12.59 L3.18 10.95 L1.12 10.91 L1.12 8.09 L3.18 8.05 L3.86 6.41 L2.44 4.93 L4.43 2.94 L5.91 4.36 L7.55 3.68 L7.59 1.62 L10.41 1.62 L10.45 3.68 L12.09 4.36 L13.57 2.94 L15.56 4.93 L14.14 6.41 Z M11.6 9.5 A2.6 2.6 0 1 0 6.4 9.5 A2.6 2.6 0 1 0 11.6 9.5 Z" fill="currentColor"/><path fill-rule="evenodd" d="M21.59 17.23 L23.10 17.71 L22.24 20.48 L20.72 20.03 L19.78 20.91 L20.11 22.45 L17.29 23.10 L16.92 21.56 L15.69 21.18 L14.52 22.24 L12.55 20.11 L13.69 19.02 L13.41 17.77 L11.90 17.29 L12.76 14.52 L14.28 14.97 L15.22 14.09 L14.89 12.55 L17.71 11.90 L18.08 13.44 L19.31 13.82 L20.48 12.76 L22.45 14.89 L21.31 15.98 Z M19.2 17.5 A1.7 1.7 0 1 0 15.8 17.5 A1.7 1.7 0 1 0 19.2 17.5 Z" fill="currentColor"/></svg>Settings</button>
   <button class="resume" id="hResume" hidden>Continue round</button>
-</div><p class="ver" id="ver">Version 2.8</p></div>
+</div><p class="ver" id="ver">Version 3.0</p></div>
 
 <div class="sheet" id="settings" role="dialog" aria-label="Settings"><div class="panel">
   <h2>Settings</h2>
@@ -261,7 +273,7 @@ tr.lead td{background:rgba(168,130,92,.18)}
   <h2 id="setupTitle">New round</h2>
   <p class="note" style="margin-top:0">Starting a new round clears the current scores.</p>
   <label class="chk" style="margin-top:14px"><input type="checkbox" id="gameChk"><span>Play the scratch-off game<small id="gameNote"></small></span></label>
-  <h3>Players</h3>
+  <h3 id="plTitle">Players</h3>
   <div class="names" id="names"></div>
   <div class="row" style="justify-content:start"><button class="btn2" id="addP">+ Add player</button></div>
   <div class="custom-only"><h3>Play mode</h3>
@@ -280,6 +292,7 @@ tr.lead td{background:rgba(168,130,92,.18)}
   <label class="chk"><input type="checkbox" id="dMods"><span>Scoring twists (<span id="cntM">7</span>)<small>Your stroke modifiers, printed on the same ticket as the challenge.</small></span></label>
   </div>
   <p class="note custom-only" id="quickNote" hidden>Group play with your challenges. Use Custom Round to add the starter deck or change modes.</p>
+  <p class="gerr" id="gSetErr" role="alert"></p>
   <button class="go" id="startBtn">Tee it up</button>
 </div></div>
 
@@ -300,7 +313,41 @@ tr.lead td{background:rgba(168,130,92,.18)}
 <div class="sheet" id="board" role="dialog" aria-label="Leaderboard"><div class="panel">
   <h2>Leaderboard</h2>
   <div id="boardBody"></div>
+  <button class="btn2" id="gInvite" style="width:100%;margin-top:14px" hidden>Group code and players</button>
   <button class="go" id="closeBoard">Back to the round</button>
+</div></div>
+
+<div class="sheet" id="gPick" role="dialog" aria-label="Group round"><div class="panel">
+  <h2>Group round</h2>
+  <p class="note" style="margin-top:0">Everyone plays from their own phone and shares one live leaderboard. Creating or joining needs a signal.</p>
+  <button class="go" id="gNew">Start a group</button>
+  <button class="btn2" id="gJoin" style="width:100%;margin-top:10px;min-height:52px">Join with a code</button>
+</div></div>
+<div class="sheet" id="gJoinSheet" role="dialog" aria-label="Join a group round"><div class="panel">
+  <h2>Join a group</h2>
+  <p class="note" style="margin-top:0">Joining clears the round saved on this phone.</p>
+  <h3><label for="gCode">Group code</label></h3>
+  <input class="gin" id="gCode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <div id="gJoinMore" hidden>
+    <p class="note" id="gRound"></p>
+    <h3><label for="gName">Your name</label></h3>
+    <input class="gin" id="gName" maxlength="20" autocomplete="off">
+    <h3>Your tees</h3>
+    <div class="seg" id="gTees"></div>
+  </div>
+  <p class="gerr" id="gJoinErr" role="alert"></p>
+  <button class="go" id="gJoinBtn" disabled>Join</button>
+</div></div>
+<div class="sheet" id="lobby" role="dialog" aria-label="Your group"><div class="panel">
+  <h2>Your group</h2>
+  <p class="note" style="margin:0" id="lInfo"></p>
+  <p class="gcode" id="lCode"></p>
+  <button class="btn2" id="lShare" style="width:100%">Send the link</button>
+  <ul class="glist" id="lList"></ul>
+  <label class="chk" id="gHostRow"><input type="checkbox" id="lOpen"><span>Let more players join</span></label>
+  <p class="gerr" id="lErr" role="alert"></p>
+  <button class="go" id="gStart">Start my round</button>
+  <button class="btn2" id="lClose" style="width:100%;margin-top:10px">Close</button>
 </div></div>
 
 <script>
@@ -327,7 +374,8 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let st;
 const fresh=()=>({players:['Player 1'],mode:'team',holes:18,start:1,game:1,course:'pipestone',tees:'white',decks:{yours:true,starter:false,mods:true},hole:1,mulls:{},data:{}});
-const save=()=>{try{localStorage.setItem('linxgolf',JSON.stringify(st))}catch(e){}};
+const store=()=>{try{localStorage.setItem('linxgolf',JSON.stringify(st))}catch(e){}};
+const save=()=>{store();if(st.live)liveTouch()};
 const hd=h=>st.data[h]||(st.data[h]={par:4,card:null,cards:[],mod:null,rev:{},s:{}});
 const cardOf=(d,i)=>byId[(d.cards&&d.cards[i])||d.card]||null;
 const fits=(c,par)=>!c||!c.holeTypes||c.holeTypes.includes('any')||c.holeTypes.includes(String(par));
@@ -341,7 +389,7 @@ function pick(kind,h,avoid,pi,draw){
   if(kind==='challenge')pool=pool.filter(c=>!c.holeTypes||c.holeTypes.includes('any')||c.holeTypes.includes(par));
   let fresh=pool.filter(c=>!used.has(c.id));
   if(!fresh.length)fresh=pool;
-  const r=(kind==='challenge'&&pi!=null&&st.t0)?seedRand(st.t0,pi,h,draw||0):Math.random();
+  const r=(kind==='challenge'&&pi!=null&&st.t0)?seedRand(st.t0,st.live?st.live.num-1:pi,h,draw||0):Math.random();
   return fresh.length?fresh[Math.floor(r*fresh.length)].id:null;
 }
 function seq(){const n=st.holes===9?9:18,s=st.start===10?10:1,a=[];for(let i=0;i<n;i++)a.push((s-1+i)%18+1);return a}
@@ -644,6 +692,7 @@ function show(id){
   other.hidden=true;if(el.hidden){el.hidden=false;el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');scrollTo(0,0)}
 }
 function render(){
+  if(st.live&&!st.t0)return;
   const C=CRS(),d=hd(st.hole);if(C)d.par=courseInfo(st.hole).par;ensure(st.hole);
   if(st.game!==0&&!d.rev.card){
     $('sHole').textContent=st.hole;$('sSub').textContent=seq().filter(done).length+' of '+seq().length+' scored · '+(C?C.name:(st.mode==='solo'?'Solo':'Group')+' play');
@@ -663,8 +712,8 @@ function render(){
 }
 $('pars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=hd(st.hole);if(d.rev.card)return;d.par=+b.dataset.p;if(d.cards)d.cards=d.cards.map(id=>fits(byId[id],d.par)?id:null);delete d.mk;render()});
 $('players').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.m!=null){const i=+b.dataset.m,d=hd(st.hole);if(st.mulls[i])return;d.dr=d.dr||{};d.dr[i]=(d.dr[i]||0)+1;const nc=pick('challenge',st.hole,d.cards[i],i,d.dr[i]);if(!nc)return;d.cards[i]=nc;(d.s[i]||(d.s[i]={})).c=false;st.mulls[i]=1;save();renderBanner();renderPlayers();return}const d=hd(st.hole),i=b.dataset.i,v=d.s[i]||(d.s[i]={});const k=b.dataset.a;
-  if(k==='k')v.k=Math.max(1,(v.k||(+b.dataset.d>0?d.par-1:d.par+1))+ +b.dataset.d);else v.a=(v.a||0)+ +b.dataset.d;renderPlayers();save()});
+  if(b.dataset.m!=null){const i=+b.dataset.m,d=hd(st.hole);if(st.mulls[i])return;d.dr=d.dr||{};d.dr[i]=(d.dr[i]||0)+1;const nc=pick('challenge',st.hole,d.cards[i],i,d.dr[i]);if(!nc)return;d.cards[i]=nc;(d.s[i]||(d.s[i]={})).c=false;st.mulls[i]=1;if(st.live)st.live.mull=st.hole;save();renderBanner();renderPlayers();return}const d=hd(st.hole),i=b.dataset.i,v=d.s[i]||(d.s[i]={});const k=b.dataset.a;
+  if(k==='k')v.k=Math.max(1,(v.k||(+b.dataset.d>0?d.par-1:d.par+1))+ +b.dataset.d),st.live&&(v.k=Math.min(30,v.k));else v.a=(v.a||0)+ +b.dataset.d;renderPlayers();save()});
 $('players').addEventListener('change',e=>{const i=e.target.dataset.c;if(i==null)return;const d=hd(st.hole);(d.s[i]||(d.s[i]={})).c=e.target.checked;renderPlayers();save()});
 $('revealBtn').onclick=reveal;
 $('toHole').onclick=()=>{clearTimeout(window._go);render()};
@@ -677,6 +726,7 @@ $('skipBtn').onclick=()=>{const n=nextHole();if(n==null)return;$('holesSheet').c
 $('closeHoles').onclick=()=>$('holesSheet').classList.remove('open');
 
 function openBoard(){
+  $('gInvite').hidden=!st.live;if(st.live){drawLiveBoard();$('board').classList.add('open');return}
   const G=st.game!==0,rows=st.players.map((n,i)=>({n,...tot(i)})).sort((a,b)=>(b.played>0)-(a.played>0)||a.net-b.net);
   $('boardBody').innerHTML='<table><thead><tr><th>Player</th><th>Strokes</th><th>Adj</th><th>Net</th></tr></thead><tbody>'+
   rows.map((r,j)=>'<tr'+(j===0&&r.played>0?' class="lead"':'')+'><td>'+esc(r.n)+'</td><td>'+r.s+'</td><td>'+(r.a>0?'+':'')+r.a+'</td><td class="n">'+r.net+'</td></tr>').join('')+
@@ -686,7 +736,7 @@ function openBoard(){
 document.querySelectorAll('.js-board').forEach(b=>b.onclick=openBoard);$('closeBoard').onclick=()=>$('board').classList.remove('open');
 
 // App version: VERSION.REVISION. Small change = bump revision (0.1 -> 0.2). Major change = bump version (0.9 -> 1.0).
-const APP_VERSION='2.8';
+const APP_VERSION='3.0';
 $('ver').textContent='Version '+APP_VERSION;
 const CFG_KEY='linxgolf-settings';
 let cfg={theme:'auto',vibe:true,reveal:true};
@@ -709,37 +759,37 @@ $('sVibe').onchange=e=>{cfg.vibe=e.target.checked;saveCfg()};
 $('sReveal').onchange=e=>{cfg.reveal=e.target.checked;saveCfg();applyCfg()};
 $('sClear').onclick=()=>{
   if(!clearArm){clearArm=true;$('sClear').textContent='Tap again to clear';return}
-  st=fresh();try{localStorage.removeItem('linxgolf');localStorage.removeItem('scratchgolf')}catch(e){}
+  liveStop();  st=fresh();try{localStorage.removeItem('linxgolf');localStorage.removeItem('scratchgolf')}catch(e){}
   drawSettings();$('sClearNote').textContent='Saved round cleared.';showHome();
 };
 $('closeSettings').onclick=()=>$('settings').classList.remove('open');
 function inProgress(){return !!(st&&st.data&&Object.values(st.data).some(d=>d.rev&&(d.rev.card||d.rev.mod)||Object.keys(d.s||{}).length))}
 function showHome(){
   $('home').hidden=false;
-  const r=$('hResume');r.hidden=!inProgress();if(!r.hidden)r.textContent='Continue round · Hole '+st.hole+' · '+seq().filter(done).length+' of '+seq().length+' scored';
+  const r=$('hResume');r.hidden=!inProgress();if(st.live&&!st.t0){r.hidden=false;r.textContent='Back to group '+st.live.code;return}if(!r.hidden)r.textContent=(st.live?'Continue group round':'Continue round')+' · Hole '+st.hole+' · '+seq().filter(done).length+' of '+seq().length+' scored';
 }
 function hideHome(){$('home').hidden=true;scrollTo(0,0)}
 $('hNew').onclick=()=>openSetup(false);
 $('hCustom').onclick=()=>openSetup(true);
 $('hSettings').onclick=()=>{drawSettings();$('settings').classList.add('open')};
-$('hResume').onclick=()=>{hideHome();render()};
+$('hResume').onclick=()=>{if(st.live&&!st.t0){openLobby();return}hideHome();render()};
 document.querySelectorAll('.js-home').forEach(b=>b.onclick=showHome);
 let draft;
-let custom=true;
-function openSetup(c){custom=c!==false;draft=JSON.parse(JSON.stringify({players:[(st.players&&st.players[0])||'Player 1'],mode:st.mode,holes:st.holes,start:st.start===10?10:1,game:st.game===0?0:1,decks:st.decks,course:st.course??'pipestone',tees:st.tees||'white'}));if(!custom){draft.mode='team';draft.decks={yours:true,starter:false,mods:true}}
-  $('setupTitle').textContent=custom?'Custom round':'New round';
+let custom=true,grp=false;
+function openSetup(c,g){custom=c!==false;grp=!!g;draft=JSON.parse(JSON.stringify({players:[(st.players&&st.players[0])||'Player 1'],mode:st.mode,holes:st.holes,start:st.start===10?10:1,game:st.game===0?0:1,decks:st.decks,course:st.course??'pipestone',tees:st.tees||'white'}));if(grp&&!COURSES[draft.course])draft.course='pipestone';if(!custom){draft.mode='team';draft.decks={yours:true,starter:false,mods:true}}
+  $('gSetErr').textContent='';$('startBtn').disabled=false;$('startBtn').textContent=grp?'Create the group':'Tee it up';$('addP').parentElement.hidden=grp;$('addP').parentElement.style.display=grp?'none':'';$('plTitle').textContent=grp?'Your name':'Players';$('setupTitle').textContent=grp?'New group round':custom?'Custom round':'New round';
   document.querySelectorAll('#setup .custom-only').forEach(el=>el.hidden=el.id==='quickNote'?custom:!custom);
   drawSetup();$('setup').classList.add('open')}
 function drawSetup(){
-  $('names').innerHTML=draft.players.map((n,i)=>'<div><input id="pn'+i+'" value="'+esc(n)+'" aria-label="Player '+(i+1)+' name" data-i="'+i+'">'+(draft.players.length>1?'<button class="btn2" data-x="'+i+'" aria-label="Remove player">✕</button>':'')+'</div>').join('');
-  $('courseSeg').innerHTML=Object.entries(COURSES).map(([k,c])=>'<button data-v="'+k+'">'+esc(c.name)+'</button>').join('')+'<button data-v="">Practice layouts</button>';
+  $('names').innerHTML=draft.players.map((n,i)=>'<div><input id="pn'+i+'" value="'+esc(n)+'" aria-label="Player '+(i+1)+' name" maxlength="'+(grp?20:40)+'" data-i="'+i+'">'+(draft.players.length>1?'<button class="btn2" data-x="'+i+'" aria-label="Remove player">✕</button>':'')+'</div>').join('');
+  $('courseSeg').innerHTML=Object.entries(COURSES).map(([k,c])=>'<button data-v="'+k+'">'+esc(c.name)+'</button>').join('')+(grp?'':'<button data-v="">Practice layouts</button>');
   const DC=COURSES[draft.course];if(DC&&!DC.tees[draft.tees])draft.tees=DC.def;
   $('teeSeg').innerHTML=DC?DC.order.map(k=>'<button data-v="'+k+'">'+esc(DC.tees[k].label)+'</button>').join(''):'';
   $('teeWrap').hidden=!draft.course;
   $('holeSeg').querySelector('[data-v="9"]').textContent='9 holes';
   const sb=$('startSeg').querySelectorAll('button');sb[0].textContent=draft.holes===9?'Front 9 (holes 1–9)':'Hole 1 (front)';sb[1].textContent=draft.holes===9?'Back 9 (holes 10–18)':'Hole 10 (back)';
   for(const[id,k]of[['modeSeg','mode'],['holeSeg','holes'],['courseSeg','course'],['teeSeg','tees'],['startSeg','start']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(draft[k])===b.dataset.v));
-  $('gameChk').checked=!!draft.game;$('decksWrap').hidden=!custom||!draft.game;$('gameNote').textContent=draft.game?'Scratch a challenge ticket on every hole.':'Off: each hole opens on the map, with scoring and shot tracking.';$('quickNote').textContent=draft.game?'Group play with your challenges. Use Custom Round to add the starter deck or change modes.':'Scratch-off game is off for this round.';
+  $('gameChk').checked=!!draft.game;$('decksWrap').hidden=!custom||!draft.game;$('quickNote').hidden=custom||grp;$('gameNote').textContent=draft.game?'Scratch a challenge ticket on every hole.':'Off: each hole opens on the map, with scoring and shot tracking.';$('quickNote').textContent=draft.game?'Group play with your challenges. Use Custom Round to add the starter deck or change modes.':'Scratch-off game is off for this round.';
   $('dYours').checked=draft.decks.yours;$('dStarter').checked=draft.decks.starter;$('dMods').checked=draft.decks.mods;
   $('dMods').disabled=draft.mode==='solo';$('dYours').disabled=draft.mode==='solo'&&!YOURS.some(c=>c.modes.includes('solo'));
 }
@@ -754,6 +804,8 @@ $('startSeg').onclick=e=>{const b=e.target.closest('button');if(b){draft.start=+
 $('teeSeg').onclick=e=>{const b=e.target.closest('button');if(b){draft.tees=b.dataset.v;drawSetup()}};
 for(const[id,k]of[['dYours','yours'],['dStarter','starter'],['dMods','mods']])$(id).onchange=e=>draft.decks[k]=e.target.checked;
 $('startBtn').onclick=()=>{
+  if(grp){createGroup();return}
+  liveStop();
   if(draft.mode==='solo')draft.decks.starter=true;
   if(!draft.decks.yours&&!draft.decks.starter)draft.decks.starter=true;
   st={...fresh(),...draft,seed:1+Math.floor(Math.random()*1e6),players:draft.players.map((n,i)=>n.trim()||'Player '+(i+1)),t0:Date.now()};st.hole=seq()[0];
@@ -763,10 +815,153 @@ document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if
 
 addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(()=>{if(!$('scr').hidden&&!hd(st.hole).rev.card)renderTicket()},200)});
 window.claude?.hot?.snapshot?.(()=>st);
+// ---- Live group rounds. Each phone keeps its own round as usual (st) and shares only its own player.
+// st.live = {code,uid,num,host,mull,sent}: sent = the last version of this player the server confirmed.
+let live=null,liveLoad=null,group=null,mates=[],stale=true,queued='',pushT=0,unwatch=null,watchGen=0;
+function liveLib(){
+  if(!liveLoad)liveLoad=new Promise((ok,no)=>{const s=document.createElement('script');s.src='live.js?v='+APP_VERSION;s.onload=()=>ok(live=window.LinxLive);s.onerror=()=>{s.remove();liveLoad=null;no(Object.assign(new Error('no-signal'),{code:'no-signal'}))};document.head.append(s)});
+  return liveLoad}
+function liveError(e){
+  const c=String(e&&e.code||'');console.warn('Group round:',c,e&&e.message);
+  if(c==='no-round')return 'No group has that code. Check it and try again.';
+  if(c==='closed')return 'This group is closed to new players. Ask the person who started it to let more players join.';
+  if(c==='full')return 'This group is full.';
+  if(c==='no-signal'||c==='unavailable'||c.includes('network'))return 'No connection. Move somewhere with a signal and try again.';
+  return 'Something went wrong with the group. Please try again.'}
+const each18=f=>Array.from({length:18},(_,i)=>f(st.data[i+1])||'').join(',');
+function livePayload(){return{name:st.players[0],tees:st.tees,t0:st.t0||null,mull:st.live.mull||0,
+  s:each18(d=>d&&d.s[0]&&d.s[0].k),cards:st.game===0?','.repeat(17):each18(d=>d&&d.rev.card&&d.cards&&d.cards[0])}}
+const unsent=()=>!!(st.live&&!st.live.gone&&JSON.stringify(livePayload())!==st.live.sent);
+// Wait until the player stops tapping, then send.
+function liveTouch(now){
+  if(!st.live||st.live.gone||!st.t0)return;
+  const p=livePayload(),k=JSON.stringify(p);if(k===st.live.sent||k===queued)return;
+  clearTimeout(pushT);
+  const go=async()=>{const L=st.live;if(!L||k===queued)return;queued=k;
+    try{await liveLib();await live.signIn();await live.push(L.code,L.uid,p);if(st.live===L){L.sent=k;store();liveDraw()}}
+    catch(e){console.warn('Score not sent yet:',e&&e.code);if(queued===k)queued='';if(st.live===L){clearTimeout(pushT);pushT=setTimeout(liveTouch,20000)}}};
+  if(now)go();else pushT=setTimeout(go,2500)}
+addEventListener('visibilitychange',()=>{if(st&&st.live)liveTouch(true)});
+addEventListener('pagehide',()=>{if(st&&st.live)liveTouch(true)});
+addEventListener('online',()=>{if(st&&st.live){liveTouch(true);if(!unwatch)liveWatch()}});
+function liveStop(){clearTimeout(pushT);watchGen++;if(unwatch)unwatch();unwatch=null;group=null;mates=[];stale=true;queued=''}
+async function liveWatch(){
+  liveStop();const L=st.live,g=watchGen;if(!L)return;
+  try{
+    await liveLib();await live.signIn();if(g!==watchGen)return;
+    unwatch=live.watch(L.code,r=>{group=r;liveDraw()},(ps,cached)=>{
+      mates=ps;stale=cached;
+      if(!cached&&!ps.some(p=>p.uid===L.uid)&&!L.gone){L.gone=1;store()}
+      liveDraw()},
+      e=>{console.warn('Leaderboard stopped:',e&&e.code);if(g===watchGen){unwatch=null;stale=true;liveDraw();setTimeout(()=>{if(g===watchGen)liveWatch()},20000)}});
+    liveTouch(true);
+  }catch(e){console.warn('Leaderboard not connected:',e&&e.code);if(g===watchGen)setTimeout(()=>{if(g===watchGen)liveWatch()},20000)}}
+function liveDraw(){if($('board').classList.contains('open')&&st.live)drawLiveBoard();if($('lobby').classList.contains('open'))drawLobby()}
+
+function mateStats(p){
+  const C=COURSES[st.course],T=C&&C.tees[p.tees],par=(T&&T.par)||(C?C.par:[]),s=p.s.split(','),c=p.cards.split(',');
+  let k=0,n=0,rel=0,last=0;
+  for(const h of seq()){if(+s[h-1]){k+=+s[h-1];n++;rel+=+s[h-1]-(par[h-1]||0)}if(c[h-1])last=h}
+  return{p,k,n,rel,last,card:last?byId[c[last-1]]:null,me:p.uid===st.live.uid}}
+function group18(){ // this phone's own scores are always current, even before they are sent
+  const me={uid:st.live.uid,num:st.live.num,at:(mates.find(p=>p.uid===st.live.uid)||{}).at,...livePayload()};
+  return[...mates.filter(p=>p.uid!==me.uid),me].map(mateStats)}
+const clock=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+function drawLiveBoard(){
+  const N=seq().length,rows=group18(),over=rows.every(r=>r.n===N);
+  rows.sort((a,b)=>(b.n>0)-(a.n>0)||(over?a.k-b.k:a.rel-b.rel||b.n-a.n)||a.p.num-b.p.num);
+  const vs=r=>!r.n?'–':r.rel>0?'+'+r.rel:r.rel<0?'−'+-r.rel:'E';
+  $('boardBody').innerHTML='<table><thead><tr><th>Player</th><th>Played</th><th>Strokes</th><th>vs Par</th></tr></thead><tbody>'+
+    rows.map((r,j)=>{
+      const sent=r.me?(st.live.gone?'No longer in the group':unsent()?'Not sent yet':''):!r.p.t0?'Not started':r.p.at?'Updated '+clock(r.p.at):'';
+      return '<tr'+(j===0&&r.n?' class="lead"':'')+'><td><b>'+esc(r.p.name)+(r.me?' (you)':'')+'</b>'+(st.game!==0&&r.last?'<small>Hole '+r.last+': '+esc(r.card?r.card.text:'Card drawn')+'</small>':'')+(sent?'<small>'+sent+'</small>':'')+
+      '</td><td>'+r.n+'</td><td>'+(r.n?r.k:'–')+'</td><td class="n">'+vs(r)+'</td></tr>'}).join('')+
+    '</tbody></table><p class="note">'+(st.live.gone?'You were removed from this group. Your own round is still saved on this phone.':
+      (over?'Everyone has finished. Ranked by strokes.':'Ranked by strokes against par so far, because players may be on different holes. The final order is by strokes.')+
+      (stale?' <b>No connection right now.</b> Scores will update when the signal returns.':''))+'</p>'}
+
+// Create, join and lobby
+function setGroup(code,uid,num,r,me,mine){
+  liveStop();
+  st={...fresh(),players:[me.name],tees:me.tees,course:r.course,holes:r.holes,start:r.start,game:r.game,decks:{yours:true,starter:false,mods:false},seed:1+Math.floor(Math.random()*1e6),t0:null,
+    live:{code,uid,num,host:r.host===uid,mull:0,sent:''}};
+  st.hole=seq()[0];
+  if(mine&&mine.t0){ // this phone already played in this group: bring its round back
+    st.t0=mine.t0;st.live.mull=mine.mull;if(mine.mull)st.mulls[0]=1;
+    const s=mine.s.split(','),c=mine.cards.split(',');
+    for(let h=1;h<=18;h++){if(!s[h-1]&&!c[h-1]&&h!==mine.mull)continue;const d=hd(h);if(c[h-1]){d.cards=[c[h-1]];d.rev.card=1}if(s[h-1])d.s[0]={k:+s[h-1]};if(h===mine.mull)d.dr={0:1}}
+    st.live.sent=JSON.stringify(livePayload());
+    if(done(st.hole))st.hole=nextHole()||st.hole}
+  store();liveWatch();showHome();openLobby()}
+async function createGroup(){
+  const b=$('startBtn'),me={name:draft.players[0].trim().slice(0,20)||'Player 1',tees:draft.tees},r={course:draft.course,holes:draft.holes,start:draft.start,game:draft.game};
+  b.disabled=true;b.textContent='Creating…';$('gSetErr').textContent='';
+  try{await liveLib();const g=await live.create(r,me);$('setup').classList.remove('open');setGroup(g.code,g.uid,g.num,{...r,host:g.uid},me)}
+  catch(e){$('gSetErr').textContent=liveError(e)}
+  b.disabled=false;b.textContent='Create the group'}
+let found=null,gTees='',findN=0;
+function openJoin(code){
+  $('gPick').classList.remove('open');$('gCode').value=(code||'').toUpperCase().replace(/[^A-Z2-9]/g,'').slice(0,6);
+  $('gName').value=st.players[0]&&st.players[0]!=='Player 1'?st.players[0].slice(0,20):'';$('gJoinSheet').classList.add('open');lookUp()}
+async function lookUp(){
+  const code=$('gCode').value,n=++findN;found=null;$('gJoinMore').hidden=true;$('gJoinErr').textContent='';$('gJoinBtn').disabled=true;$('gJoinBtn').textContent='Join';
+  if(code.length<6)return;
+  $('gJoinBtn').textContent='Looking…';
+  try{
+    await liveLib();const f=await live.find(code);if(n!==findN)return;
+    if(!f.mine&&!f.round.open)throw{code:'closed'};if(!f.mine&&f.full)throw{code:'full'};
+    const C=COURSES[f.round.course];if(!C){$('gJoinErr').textContent='This group is on a course your app doesn\'t have yet. Close the app and open it again to update it.';$('gJoinBtn').textContent='Join';return}
+    found={code,...f};
+    $('gRound').textContent=C.name+' · '+f.round.holes+' holes from hole '+f.round.start+(f.round.game?' · scratch-off game on':' · scratch-off game off');
+    gTees=f.mine?f.mine.tees:C.tees[st.tees]?st.tees:C.def;if(f.mine)$('gName').value=f.mine.name;$('gName').disabled=!!f.mine;
+    drawTees();$('gJoinMore').hidden=false;$('gJoinBtn').textContent=f.mine?'Go back to my round':'Join'}
+  catch(e){if(n!==findN)return;$('gJoinErr').textContent=liveError(e);$('gJoinBtn').textContent='Join'}
+  if(n===findN)joinReady()}
+const joinReady=()=>{$('gJoinBtn').disabled=!found||!$('gName').value.trim()};
+function drawTees(){const C=COURSES[found.round.course];$('gTees').innerHTML=C.order.filter(k=>!found.mine||k===gTees).map(k=>'<button data-v="'+k+'" aria-pressed="'+(k===gTees)+'">'+esc(C.tees[k].label)+'</button>').join('')}
+$('gCode').oninput=()=>{const v=$('gCode').value.toUpperCase().replace(/[^A-Z2-9]/g,'');if(v!==$('gCode').value)$('gCode').value=v;lookUp()};
+$('gName').oninput=joinReady;
+$('gTees').onclick=e=>{const b=e.target.closest('button');if(b){gTees=b.dataset.v;drawTees()}};
+$('gJoinBtn').onclick=async()=>{
+  const f=found,b=$('gJoinBtn'),me={name:$('gName').value.trim().slice(0,20),tees:gTees};if(!f||b.disabled)return;
+  b.disabled=true;b.textContent='Joining…';$('gJoinErr').textContent='';
+  try{const j=await live.join(f.code,me);$('gJoinSheet').classList.remove('open');setGroup(f.code,j.uid,j.num,f.round,me,f.mine)}
+  catch(e){$('gJoinErr').textContent=liveError(e);b.textContent='Join';joinReady()}};
+function openLobby(){$('board').classList.remove('open');$('lErr').textContent='';drawLobby();$('lobby').classList.add('open')}
+function drawLobby(){
+  if(!st.live){$('lobby').classList.remove('open');return}
+  const L=st.live,C=COURSES[st.course],N=seq().length;
+  $('lInfo').textContent=(C?C.name:'')+' · '+N+' holes from hole '+seq()[0];$('lCode').textContent=L.code;
+  $('lList').innerHTML=group18().sort((a,b)=>a.p.num-b.p.num).map(r=>'<li><div><b>'+esc(r.p.name)+(r.me?' (you)':'')+'</b><small>'+esc(C&&C.tees[r.p.tees]?C.tees[r.p.tees].label:'')+' · '+(!r.p.t0?'Not started':r.n===N?'Finished':r.n?r.n+' played':'Started')+'</small></div>'+
+    (L.host&&!r.me?'<button class="btn2" data-rm="'+esc(r.p.uid)+'" aria-label="Remove '+esc(r.p.name)+'">Remove</button>':'')+'</li>').join('');
+  $('gHostRow').hidden=!L.host||!group;if(group)$('lOpen').checked=group.open;
+  $('gStart').textContent=L.gone?'You were removed from this group':st.t0?'Back to my round':'Start my round';$('gStart').disabled=!!L.gone&&!st.t0}
+$('lList').onclick=async e=>{const b=e.target.closest('[data-rm]');if(!b)return;
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again';return}
+  b.disabled=true;try{await live.remove(st.live.code,b.dataset.rm);$('lErr').textContent=''}catch(x){$('lErr').textContent=liveError(x);drawLobby()}};
+$('lOpen').onchange=async e=>{const v=e.target.checked;try{await live.setOpen(st.live.code,v);$('lErr').textContent=''}catch(x){$('lErr').textContent=liveError(x);drawLobby()}};
+$('lShare').onclick=async()=>{
+  const url=location.origin+location.pathname+'?g='+st.live.code,text='Join my Linx Golf round. Code: '+st.live.code;
+  if(navigator.share){try{await navigator.share({title:'Linx Golf',text,url})}catch(e){}return}
+  try{await navigator.clipboard.writeText(text+' '+url);$('lShare').textContent='Link copied'}catch(e){$('lErr').textContent='Copying is blocked here. Read out the code instead.'}
+  setTimeout(()=>$('lShare').textContent='Send the link',2500)};
+$('gStart').onclick=()=>{
+  if(!st.t0){st.t0=Date.now();save();liveTouch(true)}
+  $('lobby').classList.remove('open');hideHome();render()};
+$('lClose').onclick=()=>$('lobby').classList.remove('open');
+$('hGroup').onclick=()=>$('gPick').classList.add('open');
+$('gNew').onclick=()=>{$('gPick').classList.remove('open');openSetup(false,true)};
+$('gJoin').onclick=()=>openJoin('');
+$('gInvite').onclick=openLobby;
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&!window.claude)navigator.serviceWorker.register('sw.js?v='+APP_VERSION).catch(()=>{});
+
 function start(saved){
   try{st=saved&&saved.data?saved:JSON.parse(localStorage.getItem('linxgolf')||localStorage.getItem('scratchgolf'))}catch(e){}
   if(!st||!st.data)st=fresh();
   applyCfg();render();showHome();
+  if(st.live)liveWatch();
+  const g=new URLSearchParams(location.search).get('g');
+  if(g){history.replaceState(null,'',location.pathname);openJoin(g)}
 }
 document.fonts?.ready.then(()=>{}).catch(()=>{});
 async function boot(saved){
